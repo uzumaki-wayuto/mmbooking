@@ -1,0 +1,22 @@
+name: CD
+
+on:
+  repository_dispatch:
+    types: [service-deployed]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            set -e
+            cd /opt/platform/repos/${{ github.event.client_payload.service }}
+            git pull --ff-only
+            cd /opt/platform
+            podman compose build ${{ github.event.client_payload.service }}
+            podman compose up -d --no-deps ${{ github.event.client_payload.service }}
