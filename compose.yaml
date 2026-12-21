@@ -71,7 +71,7 @@ services:
     image: platform/payment-service:stable
     build:
       context: ./repos/payment-service
-      # dockerfile: Containerfile   # uncomment if the file is named Containerfile, not Dockerfile
+      dockerfile: Containerfile  
     pull_policy: never
     restart: unless-stopped
     networks:
@@ -89,6 +89,7 @@ services:
     image: platform/rms-sms-gateway:stable
     build:
       context: ./repos/rms-sms-gateway
+      dockerfile: Containerfile
     pull_policy: never
     restart: unless-stopped
     networks:
@@ -104,6 +105,7 @@ services:
     image: platform/rms-staff-dashboard:stable
     build:
       context: ./repos/rms-staff-dashboard
+      dockerfile: Containerfile
     pull_policy: never
     restart: unless-stopped
     networks:
@@ -114,18 +116,6 @@ services:
       timeout: 5s
       retries: 6
       start_period: 20s
-
-  # Uncomment only if you manage haproxy through compose and have ./haproxy/haproxy.cfg in platform-deploy.
-  # haproxy:
-  #   image: haproxy:2.9-alpine
-  #   restart: unless-stopped
-  #   volumes:
-  #     - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
-  #   networks:
-  #     - platform-net
-  #   ports:
-  #     - "80:80"
-  #     - "443:443"
 
 volumes:
   pgdata:
